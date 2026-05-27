@@ -5,9 +5,7 @@
 package http
 
 import (
-	"fmt"
 	"net/http"
-	"strconv"
 )
 
 // Error represent error response from InfluxDBServer or http error
@@ -21,51 +19,12 @@ type Error struct {
 }
 
 // Error fulfils error interface
-func (e *Error) Error() string {
-	switch {
-	case e.Err != nil:
-		return e.Err.Error()
-	case e.Code != "" && e.Message != "":
-		return fmt.Sprintf("%s: %s", e.Code, e.Message)
-	default:
-		return "Unexpected status code " + strconv.Itoa(e.StatusCode)
-	}
-}
+func (e *Error) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *Error) Unwrap() error {
-	if e.Err != nil {
-		return e.Err
-	}
-	return nil
-}
+func (e *Error) Unwrap() error { _ = "STUB: not implemented"; return nil }
 
 // HeaderToString generates a string value from the Header property.  Useful in logging.
-func (e *Error) HeaderToString(selected []string) string {
-	headerString := ""
-	if len(selected) == 0 {
-		for key := range e.Header {
-			k := http.CanonicalHeaderKey(key)
-			headerString += fmt.Sprintf("%s: %s\r\n", k, e.Header.Get(k))
-		}
-	} else {
-		for _, candidate := range selected {
-			c := http.CanonicalHeaderKey(candidate)
-			if e.Header.Get(c) != "" {
-				headerString += fmt.Sprintf("%s: %s\n", c, e.Header.Get(c))
-			}
-		}
-	}
-	return headerString
-}
+func (e *Error) HeaderToString(selected []string) string { _ = "STUB: not implemented"; return "" }
 
 // NewError returns newly created Error initialised with nested error and default values
-func NewError(err error) *Error {
-	return &Error{
-		StatusCode: 0,
-		Code:       "",
-		Message:    "",
-		Err:        err,
-		RetryAfter: 0,
-		Header:     http.Header{},
-	}
-}
+func NewError(err error) *Error { _ = "STUB: not implemented"; return nil }

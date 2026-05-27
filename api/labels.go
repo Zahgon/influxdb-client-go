@@ -6,7 +6,6 @@ package api
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/influxdata/influxdb-client-go/v2/domain"
 )
@@ -47,109 +46,66 @@ type labelsAPI struct {
 
 // NewLabelsAPI creates new instance of LabelsAPI
 func NewLabelsAPI(apiClient *domain.Client) LabelsAPI {
-	return &labelsAPI{
-		apiClient: apiClient,
-	}
+	_ = "STUB: not implemented"
+	return *new(LabelsAPI)
 }
 
 func (u *labelsAPI) GetLabels(ctx context.Context) (*[]domain.Label, error) {
-	params := &domain.GetLabelsParams{}
-	return u.getLabels(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) getLabels(ctx context.Context, params *domain.GetLabelsParams) (*[]domain.Label, error) {
-	response, err := u.apiClient.GetLabels(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return (*[]domain.Label)(response.Labels), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) FindLabelsByOrg(ctx context.Context, org *domain.Organization) (*[]domain.Label, error) {
-	return u.FindLabelsByOrgID(ctx, *org.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) FindLabelsByOrgID(ctx context.Context, orgID string) (*[]domain.Label, error) {
-	params := &domain.GetLabelsParams{OrgID: &orgID}
-	return u.getLabels(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) FindLabelByID(ctx context.Context, labelID string) (*domain.Label, error) {
-	params := &domain.GetLabelsIDAllParams{
-		LabelID: labelID,
-	}
-	response, err := u.apiClient.GetLabelsID(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Label, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) FindLabelByName(ctx context.Context, orgID, labelName string) (*domain.Label, error) {
-	labels, err := u.FindLabelsByOrgID(ctx, orgID)
-	if err != nil {
-		return nil, err
-	}
-	var label *domain.Label
-	for _, u := range *labels {
-		if *u.Name == labelName {
-			label = &u
-			break
-		}
-	}
-	if label == nil {
-		return nil, fmt.Errorf("label '%s' not found", labelName)
-	}
-	return label, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) CreateLabelWithName(ctx context.Context, org *domain.Organization, labelName string, properties map[string]string) (*domain.Label, error) {
-	return u.CreateLabelWithNameWithID(ctx, *org.Id, labelName, properties)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) CreateLabelWithNameWithID(ctx context.Context, orgID, labelName string, properties map[string]string) (*domain.Label, error) {
-	props := &domain.LabelCreateRequest_Properties{AdditionalProperties: properties}
-	label := &domain.LabelCreateRequest{Name: labelName, OrgID: orgID, Properties: props}
-	return u.CreateLabel(ctx, label)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) CreateLabel(ctx context.Context, label *domain.LabelCreateRequest) (*domain.Label, error) {
-	params := &domain.PostLabelsAllParams{
-		Body: domain.PostLabelsJSONRequestBody(*label),
-	}
-	response, err := u.apiClient.PostLabels(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Label, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) UpdateLabel(ctx context.Context, label *domain.Label) (*domain.Label, error) {
-	var props *domain.LabelUpdate_Properties
-	if label.Properties != nil {
-		props = &domain.LabelUpdate_Properties{AdditionalProperties: label.Properties.AdditionalProperties}
-	}
-	params := &domain.PatchLabelsIDAllParams{
-		Body: domain.PatchLabelsIDJSONRequestBody(domain.LabelUpdate{
-			Name:       label.Name,
-			Properties: props,
-		}),
-		LabelID: *label.Id,
-	}
-	response, err := u.apiClient.PatchLabelsID(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Label, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (u *labelsAPI) DeleteLabel(ctx context.Context, label *domain.Label) error {
-	return u.DeleteLabelWithID(ctx, *label.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (u *labelsAPI) DeleteLabelWithID(ctx context.Context, labelID string) error {
-	params := &domain.DeleteLabelsIDAllParams{
-		LabelID: labelID,
-	}
-	return u.apiClient.DeleteLabelsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }

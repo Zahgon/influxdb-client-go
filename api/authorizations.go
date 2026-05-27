@@ -43,85 +43,66 @@ type authorizationsAPI struct {
 
 // NewAuthorizationsAPI creates new instance of AuthorizationsAPI
 func NewAuthorizationsAPI(apiClient *domain.Client) AuthorizationsAPI {
-	return &authorizationsAPI{
-		apiClient: apiClient,
-	}
+	_ = "STUB: not implemented"
+	return *new(AuthorizationsAPI)
 }
 
 func (a *authorizationsAPI) GetAuthorizations(ctx context.Context) (*[]domain.Authorization, error) {
-	authQuery := &domain.GetAuthorizationsParams{}
-	return a.listAuthorizations(ctx, authQuery)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) FindAuthorizationsByUserName(ctx context.Context, userName string) (*[]domain.Authorization, error) {
-	authQuery := &domain.GetAuthorizationsParams{User: &userName}
-	return a.listAuthorizations(ctx, authQuery)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) FindAuthorizationsByUserID(ctx context.Context, userID string) (*[]domain.Authorization, error) {
-	authQuery := &domain.GetAuthorizationsParams{UserID: &userID}
-	return a.listAuthorizations(ctx, authQuery)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) FindAuthorizationsByOrgName(ctx context.Context, orgName string) (*[]domain.Authorization, error) {
-	authQuery := &domain.GetAuthorizationsParams{Org: &orgName}
-	return a.listAuthorizations(ctx, authQuery)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) FindAuthorizationsByOrgID(ctx context.Context, orgID string) (*[]domain.Authorization, error) {
-	authQuery := &domain.GetAuthorizationsParams{OrgID: &orgID}
-	return a.listAuthorizations(ctx, authQuery)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) listAuthorizations(ctx context.Context, query *domain.GetAuthorizationsParams) (*[]domain.Authorization, error) {
-	response, err := a.apiClient.GetAuthorizations(ctx, query)
-	if err != nil {
-		return nil, err
-	}
-	return response.Authorizations, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) CreateAuthorization(ctx context.Context, authorization *domain.Authorization) (*domain.Authorization, error) {
-	params := &domain.PostAuthorizationsAllParams{
-		Body: domain.PostAuthorizationsJSONRequestBody{
-			AuthorizationUpdateRequest: authorization.AuthorizationUpdateRequest,
-			OrgID:                      authorization.OrgID,
-			Permissions:                authorization.Permissions,
-			UserID:                     authorization.UserID,
-		},
-	}
-	return a.apiClient.PostAuthorizations(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) CreateAuthorizationWithOrgID(ctx context.Context, orgID string, permissions []domain.Permission) (*domain.Authorization, error) {
-	status := domain.AuthorizationUpdateRequestStatusActive
-	auth := &domain.Authorization{
-		AuthorizationUpdateRequest: domain.AuthorizationUpdateRequest{Status: &status},
-		OrgID:                      &orgID,
-		Permissions:                &permissions,
-	}
-	return a.CreateAuthorization(ctx, auth)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) UpdateAuthorizationStatusWithID(ctx context.Context, authID string, status domain.AuthorizationUpdateRequestStatus) (*domain.Authorization, error) {
-	params := &domain.PatchAuthorizationsIDAllParams{
-		Body:   domain.PatchAuthorizationsIDJSONRequestBody{Status: &status},
-		AuthID: authID,
-	}
-	return a.apiClient.PatchAuthorizationsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) UpdateAuthorizationStatus(ctx context.Context, authorization *domain.Authorization, status domain.AuthorizationUpdateRequestStatus) (*domain.Authorization, error) {
-	return a.UpdateAuthorizationStatusWithID(ctx, *authorization.Id, status)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *authorizationsAPI) DeleteAuthorization(ctx context.Context, authorization *domain.Authorization) error {
-	return a.DeleteAuthorizationWithID(ctx, *authorization.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *authorizationsAPI) DeleteAuthorizationWithID(ctx context.Context, authID string) error {
-	params := &domain.DeleteAuthorizationsIDAllParams{
-		AuthID: authID,
-	}
-	return a.apiClient.DeleteAuthorizationsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }

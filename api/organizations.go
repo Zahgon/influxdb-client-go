@@ -6,7 +6,6 @@ package api
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/influxdata/influxdb-client-go/v2/domain"
 )
@@ -66,168 +65,116 @@ type organizationsAPI struct {
 
 // NewOrganizationsAPI creates new instance of OrganizationsAPI
 func NewOrganizationsAPI(apiClient *domain.Client) OrganizationsAPI {
-	return &organizationsAPI{
-		apiClient: apiClient,
-	}
+	_ = "STUB: not implemented"
+	return *new(OrganizationsAPI)
 }
 
 func (o *organizationsAPI) getOrganizations(ctx context.Context, params *domain.GetOrgsParams, pagingOptions ...PagingOption) (*[]domain.Organization, error) {
-	options := defaultPaging()
-	for _, opt := range pagingOptions {
-		opt(options)
-	}
-	if options.limit > 0 {
-		params.Limit = &options.limit
-	}
-	params.Offset = &options.offset
-	params.Descending = &options.descending
-	response, err := o.apiClient.GetOrgs(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Orgs, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
 func (o *organizationsAPI) GetOrganizations(ctx context.Context, pagingOptions ...PagingOption) (*[]domain.Organization, error) {
-	params := &domain.GetOrgsParams{}
-	return o.getOrganizations(ctx, params, pagingOptions...)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) FindOrganizationByName(ctx context.Context, orgName string) (*domain.Organization, error) {
-	params := &domain.GetOrgsParams{Org: &orgName}
-	organizations, err := o.getOrganizations(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	if organizations != nil && len(*organizations) > 0 {
-		return &(*organizations)[0], nil
-	}
-	return nil, fmt.Errorf("organization '%s' not found", orgName)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) FindOrganizationByID(ctx context.Context, orgID string) (*domain.Organization, error) {
-	params := &domain.GetOrgsIDAllParams{
-		OrgID: orgID,
-	}
-	return o.apiClient.GetOrgsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) FindOrganizationsByUserID(ctx context.Context, userID string, pagingOptions ...PagingOption) (*[]domain.Organization, error) {
-	params := &domain.GetOrgsParams{UserID: &userID}
-	return o.getOrganizations(ctx, params, pagingOptions...)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) CreateOrganization(ctx context.Context, org *domain.Organization) (*domain.Organization, error) {
-	params := &domain.PostOrgsAllParams{
-		Body: domain.PostOrgsJSONRequestBody{
-			Name:        org.Name,
-			Description: org.Description,
-		},
-	}
-	return o.apiClient.PostOrgs(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) CreateOrganizationWithName(ctx context.Context, orgName string) (*domain.Organization, error) {
-	status := domain.OrganizationStatusActive
-	org := &domain.Organization{Name: orgName, Status: &status}
-	return o.CreateOrganization(ctx, org)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) DeleteOrganization(ctx context.Context, org *domain.Organization) error {
-	return o.DeleteOrganizationWithID(ctx, *org.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (o *organizationsAPI) DeleteOrganizationWithID(ctx context.Context, orgID string) error {
-	params := &domain.DeleteOrgsIDAllParams{
-		OrgID: orgID,
-	}
-	return o.apiClient.DeleteOrgsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (o *organizationsAPI) UpdateOrganization(ctx context.Context, org *domain.Organization) (*domain.Organization, error) {
-	params := &domain.PatchOrgsIDAllParams{
-		Body: domain.PatchOrgsIDJSONRequestBody{
-			Name:        &org.Name,
-			Description: org.Description,
-		},
-		OrgID: *org.Id,
-	}
-	return o.apiClient.PatchOrgsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) GetMembers(ctx context.Context, org *domain.Organization) (*[]domain.ResourceMember, error) {
-	return o.GetMembersWithID(ctx, *org.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) GetMembersWithID(ctx context.Context, orgID string) (*[]domain.ResourceMember, error) {
-	params := &domain.GetOrgsIDMembersAllParams{
-		OrgID: orgID,
-	}
-	response, err := o.apiClient.GetOrgsIDMembers(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Users, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) AddMember(ctx context.Context, org *domain.Organization, user *domain.User) (*domain.ResourceMember, error) {
-	return o.AddMemberWithID(ctx, *org.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) AddMemberWithID(ctx context.Context, orgID, memberID string) (*domain.ResourceMember, error) {
-	params := &domain.PostOrgsIDMembersAllParams{
-		Body:  domain.PostOrgsIDMembersJSONRequestBody{Id: memberID},
-		OrgID: orgID,
-	}
-	return o.apiClient.PostOrgsIDMembers(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) RemoveMember(ctx context.Context, org *domain.Organization, user *domain.User) error {
-	return o.RemoveMemberWithID(ctx, *org.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (o *organizationsAPI) RemoveMemberWithID(ctx context.Context, orgID, memberID string) error {
-	params := &domain.DeleteOrgsIDMembersIDAllParams{
-		OrgID:  orgID,
-		UserID: memberID,
-	}
-	return o.apiClient.DeleteOrgsIDMembersID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (o *organizationsAPI) GetOwners(ctx context.Context, org *domain.Organization) (*[]domain.ResourceOwner, error) {
-	return o.GetOwnersWithID(ctx, *org.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) GetOwnersWithID(ctx context.Context, orgID string) (*[]domain.ResourceOwner, error) {
-	params := &domain.GetOrgsIDOwnersAllParams{
-		OrgID: orgID,
-	}
-	response, err := o.apiClient.GetOrgsIDOwners(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Users, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) AddOwner(ctx context.Context, org *domain.Organization, user *domain.User) (*domain.ResourceOwner, error) {
-	return o.AddOwnerWithID(ctx, *org.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) AddOwnerWithID(ctx context.Context, orgID, memberID string) (*domain.ResourceOwner, error) {
-	params := &domain.PostOrgsIDOwnersAllParams{
-		Body:  domain.PostOrgsIDOwnersJSONRequestBody{Id: memberID},
-		OrgID: orgID,
-	}
-	return o.apiClient.PostOrgsIDOwners(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (o *organizationsAPI) RemoveOwner(ctx context.Context, org *domain.Organization, user *domain.User) error {
-	return o.RemoveOwnerWithID(ctx, *org.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (o *organizationsAPI) RemoveOwnerWithID(ctx context.Context, orgID, memberID string) error {
-	params := &domain.DeleteOrgsIDOwnersIDAllParams{
-		OrgID:  orgID,
-		UserID: memberID,
-	}
-	return o.apiClient.DeleteOrgsIDOwnersID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }

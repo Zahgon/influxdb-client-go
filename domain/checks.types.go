@@ -4,8 +4,6 @@
 package domain
 
 import (
-	"encoding/json"
-	"fmt"
 	"time"
 )
 
@@ -181,22 +179,10 @@ type DeadmanCheck struct {
 	TimeSince *string `json:"timeSince,omitempty"`
 }
 
-func (d DeadmanCheck) Type() string {
-	return string(DeadmanCheckTypeDeadman)
-}
+func (d DeadmanCheck) Type() string { _ = "STUB: not implemented"; return "" }
 
 // MarshalJSON implement json.Marshaler interface.
-func (d DeadmanCheck) MarshalJSON() ([]byte, error) {
-	type deadmanCheckAlias DeadmanCheck
-	return json.Marshal(
-		struct {
-			deadmanCheckAlias
-			Type string `json:"type"`
-		}{
-			deadmanCheckAlias: deadmanCheckAlias(d),
-			Type:              d.Type(),
-		})
-}
+func (d DeadmanCheck) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // ThresholdCheck defines model for ThresholdCheck.
 type ThresholdCheck struct {
@@ -206,17 +192,7 @@ type ThresholdCheck struct {
 }
 
 // MarshalJSON implement json.Marshaler interface.
-func (t *ThresholdCheck) MarshalJSON() ([]byte, error) {
-	type thresholdCheckAlias ThresholdCheck
-	return json.Marshal(
-		struct {
-			thresholdCheckAlias
-			Type string `json:"type"`
-		}{
-			thresholdCheckAlias: thresholdCheckAlias(*t),
-			Type:                t.Type(),
-		})
-}
+func (t *ThresholdCheck) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 type thresholdCheckDecode struct {
 	CheckBaseExtend
@@ -233,46 +209,9 @@ type thresholdDecode struct {
 }
 
 // UnmarshalJSON implement json.Unmarshaler interface.
-func (t *ThresholdCheck) UnmarshalJSON(b []byte) error {
-	var tdRaws thresholdCheckDecode
-	if err := json.Unmarshal(b, &tdRaws); err != nil {
-		return err
-	}
-	t.CheckBaseExtend = tdRaws.CheckBaseExtend
-	a := make([]Threshold, 0, len(tdRaws.Thresholds))
-	t.Thresholds = &a
-	for _, tdRaw := range tdRaws.Thresholds {
-		switch tdRaw.Type {
-		case "lesser":
-			td := &LesserThreshold{
-				ThresholdBase: tdRaw.ThresholdBase,
-				Value:         tdRaw.Value,
-			}
-			*t.Thresholds = append(*t.Thresholds, td)
-		case "greater":
-			td := &GreaterThreshold{
-				ThresholdBase: tdRaw.ThresholdBase,
-				Value:         tdRaw.Value,
-			}
-			*t.Thresholds = append(*t.Thresholds, td)
-		case "range":
-			td := &RangeThreshold{
-				ThresholdBase: tdRaw.ThresholdBase,
-				Min:           tdRaw.Min,
-				Max:           tdRaw.Max,
-				Within:        tdRaw.Within,
-			}
-			*t.Thresholds = append(*t.Thresholds, td)
-		default:
-			return fmt.Errorf("invalid threshold type %s", tdRaw.Type)
-		}
-	}
-	return nil
-}
+func (t *ThresholdCheck) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (t ThresholdCheck) Type() string {
-	return string(ThresholdCheckTypeThreshold)
-}
+func (t ThresholdCheck) Type() string { _ = "STUB: not implemented"; return "" }
 
 // Threshold defines model for Threshold.
 type Threshold interface {
@@ -297,22 +236,10 @@ type LesserThreshold struct {
 	Value float32             `json:"value"`
 }
 
-func (t LesserThreshold) Type() string {
-	return string(LesserThresholdTypeLesser)
-}
+func (t LesserThreshold) Type() string { _ = "STUB: not implemented"; return "" }
 
 // MarshalJSON implement json.Marshaler interface.
-func (t LesserThreshold) MarshalJSON() ([]byte, error) {
-	type lesserThresholdAlias LesserThreshold
-	return json.Marshal(
-		struct {
-			lesserThresholdAlias
-			Type string `json:"type"`
-		}{
-			lesserThresholdAlias: lesserThresholdAlias(t),
-			Type:                 t.Type(),
-		})
-}
+func (t LesserThreshold) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // GreaterThreshold defines model for GreaterThreshold.
 type GreaterThreshold struct {
@@ -323,22 +250,10 @@ type GreaterThreshold struct {
 	Value float32              `json:"value"`
 }
 
-func (t GreaterThreshold) Type() string {
-	return string(GreaterThresholdTypeGreater)
-}
+func (t GreaterThreshold) Type() string { _ = "STUB: not implemented"; return "" }
 
 // MarshalJSON implement json.Marshaler interface.
-func (t GreaterThreshold) MarshalJSON() ([]byte, error) {
-	type greaterThresholdAlias GreaterThreshold
-	return json.Marshal(
-		struct {
-			greaterThresholdAlias
-			Type string `json:"type"`
-		}{
-			greaterThresholdAlias: greaterThresholdAlias(t),
-			Type:                  t.Type(),
-		})
-}
+func (t GreaterThreshold) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // RangeThreshold defines model for RangeThreshold.
 type RangeThreshold struct {
@@ -351,22 +266,10 @@ type RangeThreshold struct {
 	Within bool               `json:"within"`
 }
 
-func (r RangeThreshold) Type() string {
-	return string(RangeThresholdTypeRange)
-}
+func (r RangeThreshold) Type() string { _ = "STUB: not implemented"; return "" }
 
 // MarshalJSON implement json.Marshaler interface.
-func (r RangeThreshold) MarshalJSON() ([]byte, error) {
-	type rangeThresholdAlias RangeThreshold
-	return json.Marshal(
-		struct {
-			rangeThresholdAlias
-			Type string `json:"type"`
-		}{
-			rangeThresholdAlias: rangeThresholdAlias(r),
-			Type:                r.Type(),
-		})
-}
+func (r RangeThreshold) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // CustomCheck defines model for CustomCheck.
 type CustomCheck struct {
@@ -374,22 +277,10 @@ type CustomCheck struct {
 	CheckBase
 }
 
-func (c CustomCheck) Type() string {
-	return string(CustomCheckTypeCustom)
-}
+func (c CustomCheck) Type() string { _ = "STUB: not implemented"; return "" }
 
 // MarshalJSON implement json.Marshaler interface.
-func (c CustomCheck) MarshalJSON() ([]byte, error) {
-	type customCheckAlias CustomCheck
-	return json.Marshal(
-		struct {
-			customCheckAlias
-			Type string `json:"type"`
-		}{
-			customCheckAlias: customCheckAlias(c),
-			Type:             c.Type(),
-		})
-}
+func (c CustomCheck) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // GetChecksParams defines parameters for GetChecks.
 type GetChecksParams struct {

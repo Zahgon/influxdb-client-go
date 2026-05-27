@@ -5,70 +5,29 @@
 // Package log provides internal logging infrastructure
 package log
 
-import (
-	ilog "github.com/influxdata/influxdb-client-go/v2/log"
-)
-
 // Debugf writes formatted debug message to the Logger instance
-func Debugf(format string, v ...interface{}) {
-	if ilog.Log != nil {
-		ilog.Log.Debugf(format, v...)
-	}
-}
+func Debugf(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Debug writes debug message message to the Logger instance
-func Debug(msg string) {
-	if ilog.Log != nil {
-		ilog.Log.Debug(msg)
-	}
-}
+func Debug(msg string) { _ = "STUB: not implemented"; return }
 
 // Infof writes formatted info message to the Logger instance
-func Infof(format string, v ...interface{}) {
-	if ilog.Log != nil {
-		ilog.Log.Infof(format, v...)
-	}
-}
+func Infof(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Info writes info message message to the Logger instance
-func Info(msg string) {
-	if ilog.Log != nil {
-		ilog.Log.Info(msg)
-	}
-}
+func Info(msg string) { _ = "STUB: not implemented"; return }
 
 // Warnf writes formatted warning message to the Logger instance
-func Warnf(format string, v ...interface{}) {
-	if ilog.Log != nil {
-		ilog.Log.Warnf(format, v...)
-	}
-}
+func Warnf(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Warn writes warning message message to the Logger instance
-func Warn(msg string) {
-	if ilog.Log != nil {
-		ilog.Log.Warn(msg)
-	}
-}
+func Warn(msg string) { _ = "STUB: not implemented"; return }
 
 // Errorf writes formatted error message to the Logger instance
-func Errorf(format string, v ...interface{}) {
-	if ilog.Log != nil {
-		ilog.Log.Errorf(format, v...)
-	}
-}
+func Errorf(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Error writes error message message to the Logger instance
-func Error(msg string) {
-	if ilog.Log != nil {
-		ilog.Log.Error(msg)
-	}
-}
+func Error(msg string) { _ = "STUB: not implemented"; return }
 
 // Level retrieves current logging level form the Logger instance
-func Level() uint {
-	if ilog.Log != nil {
-		return ilog.Log.LogLevel()
-	}
-	return ilog.ErrorLevel
-}
+func Level() uint { _ = "STUB: not implemented"; return 0 }

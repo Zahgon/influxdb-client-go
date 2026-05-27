@@ -15,15 +15,8 @@ package http
 
 import (
 	"context"
-	"encoding/json"
 	"io"
-	"mime"
 	"net/http"
-	"net/url"
-	"strconv"
-
-	http2 "github.com/influxdata/influxdb-client-go/v2/internal/http"
-	"github.com/influxdata/influxdb-client-go/v2/internal/log"
 )
 
 // RequestCallback defines function called after a request is created before any call
@@ -61,133 +54,44 @@ type service struct {
 
 // NewService creates instance of http Service with given parameters
 func NewService(serverURL, authorization string, httpOptions *Options) Service {
-	apiURL, err := url.Parse(serverURL)
-	serverAPIURL := serverURL
-	if err == nil {
-		apiURL, err = apiURL.Parse("api/v2/")
-		if err == nil {
-			serverAPIURL = apiURL.String()
-		}
-	}
-	return &service{
-		serverAPIURL:  serverAPIURL,
-		serverURL:     serverURL,
-		authorization: authorization,
-		client:        httpOptions.HTTPDoer(),
-		userAgent:     http2.FormatUserAgent(httpOptions.ApplicationName()),
-	}
+	_ = "STUB: not implemented"
+	return *new(Service)
 }
 
-func (s *service) ServerAPIURL() string {
-	return s.serverAPIURL
-}
+func (s *service) ServerAPIURL() string { _ = "STUB: not implemented"; return "" }
 
-func (s *service) ServerURL() string {
-	return s.serverURL
-}
+func (s *service) ServerURL() string { _ = "STUB: not implemented"; return "" }
 
-func (s *service) SetAuthorization(authorization string) {
-	s.authorization = authorization
-}
+func (s *service) SetAuthorization(authorization string) { _ = "STUB: not implemented"; return }
 
-func (s *service) Authorization() string {
-	return s.authorization
-}
+func (s *service) Authorization() string { _ = "STUB: not implemented"; return "" }
 
 func (s *service) DoPostRequest(ctx context.Context, url string, body io.Reader, requestCallback RequestCallback, responseCallback ResponseCallback) *Error {
-	return s.doHTTPRequestWithURL(ctx, http.MethodPost, url, body, requestCallback, responseCallback)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *service) doHTTPRequestWithURL(ctx context.Context, method, url string, body io.Reader, requestCallback RequestCallback, responseCallback ResponseCallback) *Error {
-	req, err := http.NewRequestWithContext(ctx, method, url, body)
-	if err != nil {
-		return NewError(err)
-	}
-	return s.DoHTTPRequest(req, requestCallback, responseCallback)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *service) DoHTTPRequest(req *http.Request, requestCallback RequestCallback, responseCallback ResponseCallback) *Error {
-	resp, err := s.DoHTTPRequestWithResponse(req, requestCallback)
-	if err != nil {
-		return NewError(err)
-	}
-
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return s.parseHTTPError(resp)
-	}
-	if responseCallback != nil {
-		err := responseCallback(resp)
-		if err != nil {
-			return NewError(err)
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (s *service) DoHTTPRequestWithResponse(req *http.Request, requestCallback RequestCallback) (*http.Response, error) {
-	log.Infof("HTTP %s req to %s", req.Method, req.URL.String())
-	if len(s.authorization) > 0 {
-		req.Header.Set("Authorization", s.authorization)
-	}
-	if req.Header.Get("User-Agent") == "" {
-		req.Header.Set("User-Agent", s.userAgent)
-	}
-	if requestCallback != nil {
-		requestCallback(req)
-	}
-	return s.client.Do(req)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (s *service) parseHTTPError(r *http.Response) *Error {
+	_ = "STUB: not implemented"
 	// successful status code range
-	if r.StatusCode >= 200 && r.StatusCode < 300 {
-		return nil
-	}
-	defer func() {
-		// discard body so connection can be reused
-		_, _ = io.Copy(io.Discard, r.Body)
-		_ = r.Body.Close()
-	}()
-
-	perror := NewError(nil)
-	perror.StatusCode = r.StatusCode
-	perror.Header = r.Header
-
-	if v := r.Header.Get("Retry-After"); v != "" {
-		r, err := strconv.ParseUint(v, 10, 32)
-		if err == nil {
-			perror.RetryAfter = uint(r)
-		}
-	}
-
-	// json encoded error
-	ctype, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
-	if ctype == "application/json" {
-		perror.Err = json.NewDecoder(r.Body).Decode(perror)
-	} else {
-		body, err := io.ReadAll(r.Body)
-		if err != nil {
-			perror.Err = err
-			return perror
-		}
-
-		perror.Code = r.Status
-		perror.Message = string(body)
-	}
-
-	if perror.Code == "" && perror.Message == "" {
-		switch r.StatusCode {
-		case http.StatusTooManyRequests:
-			perror.Code = "too many requests"
-			perror.Message = "exceeded rate limit"
-		case http.StatusServiceUnavailable:
-			perror.Code = "unavailable"
-			perror.Message = "service temporarily unavailable"
-		default:
-			perror.Code = r.Status
-			perror.Message = r.Header.Get("X-Influxdb-Error")
-		}
-	}
-
-	return perror
+	return nil
 }
+
+// discard body so connection can be reused
+
+// json encoded error

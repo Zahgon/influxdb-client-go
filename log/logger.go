@@ -7,8 +7,6 @@
 package log
 
 import (
-	"fmt"
-	"log"
 	"sync"
 )
 
@@ -57,77 +55,24 @@ type logger struct {
 	lock     sync.Mutex
 }
 
-func (l *logger) SetLogLevel(logLevel uint) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	l.logLevel = logLevel
-}
+func (l *logger) SetLogLevel(logLevel uint) { _ = "STUB: not implemented"; return }
 
-func (l *logger) LogLevel() uint {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	return l.logLevel
-}
+func (l *logger) LogLevel() uint { _ = "STUB: not implemented"; return 0 }
 
-func (l *logger) SetPrefix(prefix string) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	l.prefix = prefix
-}
+func (l *logger) SetPrefix(prefix string) { _ = "STUB: not implemented"; return }
 
-func (l *logger) Debugf(format string, v ...interface{}) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	if l.logLevel >= DebugLevel {
-		log.Print(l.prefix, " D! ", fmt.Sprintf(format, v...))
-	}
-}
-func (l *logger) Debug(msg string) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	if l.logLevel >= DebugLevel {
-		log.Print(l.prefix, " D! ", msg)
-	}
-}
+func (l *logger) Debugf(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
 
-func (l *logger) Infof(format string, v ...interface{}) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	if l.logLevel >= InfoLevel {
-		log.Print(l.prefix, " I! ", fmt.Sprintf(format, v...))
-	}
-}
-func (l *logger) Info(msg string) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	if l.logLevel >= DebugLevel {
-		log.Print(l.prefix, " I! ", msg)
-	}
-}
+func (l *logger) Debug(msg string) { _ = "STUB: not implemented"; return }
 
-func (l *logger) Warnf(format string, v ...interface{}) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	if l.logLevel >= WarningLevel {
-		log.Print(l.prefix, " W! ", fmt.Sprintf(format, v...))
-	}
-}
-func (l *logger) Warn(msg string) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	if l.logLevel >= WarningLevel {
-		log.Print(l.prefix, " W! ", msg)
-	}
-}
+func (l *logger) Infof(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
 
-func (l *logger) Errorf(format string, v ...interface{}) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	log.Print(l.prefix, " E! ", fmt.Sprintf(format, v...))
-}
+func (l *logger) Info(msg string) { _ = "STUB: not implemented"; return }
 
-func (l *logger) Error(msg string) {
-	l.lock.Lock()
-	defer l.lock.Unlock()
-	log.Print(l.prefix, " E! ", msg)
-}
+func (l *logger) Warnf(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
+
+func (l *logger) Warn(msg string) { _ = "STUB: not implemented"; return }
+
+func (l *logger) Errorf(format string, v ...interface{}) { _ = "STUB: not implemented"; return }
+
+func (l *logger) Error(msg string) { _ = "STUB: not implemented"; return }

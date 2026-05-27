@@ -8,17 +8,12 @@ package influxdb2
 
 import (
 	"context"
-	"errors"
 	httpnet "net/http"
-	"strings"
 	"sync"
-	"time"
 
 	"github.com/influxdata/influxdb-client-go/v2/api"
 	"github.com/influxdata/influxdb-client-go/v2/api/http"
 	"github.com/influxdata/influxdb-client-go/v2/domain"
-	ilog "github.com/influxdata/influxdb-client-go/v2/internal/log"
-	"github.com/influxdata/influxdb-client-go/v2/log"
 )
 
 // Client provides API to communicate with InfluxDBServer.
@@ -104,7 +99,8 @@ type clientDoer struct {
 // authToken is an authentication token. It can be empty in case of connecting to newly installed InfluxDB server, which has not been set up yet.
 // In such case, calling Setup() will set the authentication token.
 func NewClient(serverURL string, authToken string) Client {
-	return NewClientWithOptions(serverURL, authToken, DefaultOptions())
+	_ = "STUB: not implemented"
+	return *new(Client)
 }
 
 // NewClientWithOptions creates Client for connecting to given serverURL with provided authentication token
@@ -113,212 +109,97 @@ func NewClient(serverURL string, authToken string) Client {
 // authToken is an authentication token. It can be empty in case of connecting to newly installed InfluxDB server, which has not been set up yet.
 // In such case, calling Setup() will set authentication token
 func NewClientWithOptions(serverURL string, authToken string, options *Options) Client {
-	normServerURL := serverURL
-	if !strings.HasSuffix(normServerURL, "/") {
-		// For subsequent path parts concatenation, url has to end with '/'
-		normServerURL = serverURL + "/"
-	}
-	authorization := ""
-	if len(authToken) > 0 {
-		authorization = "Token " + authToken
-	}
-	service := http.NewService(normServerURL, authorization, options.httpOptions)
-	doer := &clientDoer{service}
-
-	apiClient, _ := domain.NewClient(service.ServerURL(), doer)
-
-	client := &clientImpl{
-		serverURL:     serverURL,
-		options:       options,
-		writeAPIs:     make(map[string]api.WriteAPI, 5),
-		syncWriteAPIs: make(map[string]api.WriteAPIBlocking, 5),
-		httpService:   service,
-		apiClient:     apiClient,
-	}
-	if log.Log != nil {
-		log.Log.SetLogLevel(options.LogLevel())
-	}
-	if ilog.Level() >= log.InfoLevel {
-		tokenStr := ""
-		if len(authToken) > 0 {
-			tokenStr = ", token '******'"
-		}
-		ilog.Infof("Using URL '%s'%s", serverURL, tokenStr)
-	}
-	if options.ApplicationName() == "" {
-		ilog.Warn("Application name is not set")
-	}
-	return client
+	_ = "STUB: not implemented"
+	return *new(Client)
 }
 
-func (c *clientImpl) APIClient() *domain.Client {
-	return c.apiClient
-}
+// For subsequent path parts concatenation, url has to end with '/'
 
-func (c *clientImpl) Options() *Options {
-	return c.options
-}
+func (c *clientImpl) APIClient() *domain.Client { _ = "STUB: not implemented"; return nil }
 
-func (c *clientImpl) ServerURL() string {
-	return c.serverURL
-}
+func (c *clientImpl) Options() *Options { _ = "STUB: not implemented"; return nil }
+
+func (c *clientImpl) ServerURL() string { _ = "STUB: not implemented"; return "" }
 
 func (c *clientImpl) HTTPService() http.Service {
-	return c.httpService
+	_ = "STUB: not implemented"
+	return *new(http.Service)
 }
 
 func (c *clientDoer) Do(req *httpnet.Request) (*httpnet.Response, error) {
-	return c.service.DoHTTPRequestWithResponse(req, nil)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *clientImpl) Ready(ctx context.Context) (*domain.Ready, error) {
-	params := &domain.GetReadyParams{}
-	return c.apiClient.GetReady(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *clientImpl) Setup(ctx context.Context, username, password, org, bucket string, retentionPeriodHours int) (*domain.OnboardingResponse, error) {
-	return c.SetupWithToken(ctx, username, password, org, bucket, retentionPeriodHours, "")
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *clientImpl) SetupWithToken(ctx context.Context, username, password, org, bucket string, retentionPeriodHours int, token string) (*domain.OnboardingResponse, error) {
-	if username == "" || password == "" {
-		return nil, errors.New("a username and a password is required for a setup")
-	}
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	params := &domain.PostSetupAllParams{}
-	retentionPeriodSeconds := int64(retentionPeriodHours * 3600)
-	retentionPeriodHrs := int(time.Duration(retentionPeriodSeconds) * time.Second)
-	params.Body = domain.PostSetupJSONRequestBody{
-		Bucket:                 bucket,
-		Org:                    org,
-		Password:               &password,
-		RetentionPeriodSeconds: &retentionPeriodSeconds,
-		RetentionPeriodHrs:     &retentionPeriodHrs,
-		Username:               username,
-	}
-	if token != "" {
-		params.Body.Token = &token
-	}
-	return c.apiClient.PostSetup(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *clientImpl) Health(ctx context.Context) (*domain.HealthCheck, error) {
-	params := &domain.GetHealthParams{}
-	return c.apiClient.GetHealth(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *clientImpl) Ping(ctx context.Context) (bool, error) {
-	err := c.apiClient.GetPing(ctx)
-	if err != nil {
-		return false, err
-	}
-	return true, nil
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
-func createKey(org, bucket string) string {
-	return org + "\t" + bucket
-}
+func createKey(org, bucket string) string { _ = "STUB: not implemented"; return "" }
 
 func (c *clientImpl) WriteAPI(org, bucket string) api.WriteAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	key := createKey(org, bucket)
-	if _, ok := c.writeAPIs[key]; !ok {
-		w := api.NewWriteAPI(org, bucket, c.httpService, c.options.writeOptions)
-		c.writeAPIs[key] = w
-	}
-	return c.writeAPIs[key]
+	_ = "STUB: not implemented"
+	return *new(api.WriteAPI)
 }
 
 func (c *clientImpl) WriteAPIBlocking(org, bucket string) api.WriteAPIBlocking {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	key := createKey(org, bucket)
-	if _, ok := c.syncWriteAPIs[key]; !ok {
-		w := api.NewWriteAPIBlocking(org, bucket, c.httpService, c.options.writeOptions)
-		c.syncWriteAPIs[key] = w
-	}
-	return c.syncWriteAPIs[key]
+	_ = "STUB: not implemented"
+	return *new(api.WriteAPIBlocking)
 }
 
-func (c *clientImpl) Close() {
-	for key, w := range c.writeAPIs {
-		wa := w.(*api.WriteAPIImpl)
-		wa.Close()
-		delete(c.writeAPIs, key)
-	}
-	for key := range c.syncWriteAPIs {
-		delete(c.syncWriteAPIs, key)
-	}
-	if c.options.HTTPOptions().OwnHTTPClient() {
-		c.options.HTTPOptions().HTTPClient().CloseIdleConnections()
-	}
-}
+func (c *clientImpl) Close() { _ = "STUB: not implemented"; return }
 
 func (c *clientImpl) QueryAPI(org string) api.QueryAPI {
-	return api.NewQueryAPI(org, c.httpService)
+	_ = "STUB: not implemented"
+	return *new(api.QueryAPI)
 }
 
 func (c *clientImpl) AuthorizationsAPI() api.AuthorizationsAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	if c.authAPI == nil {
-		c.authAPI = api.NewAuthorizationsAPI(c.apiClient)
-	}
-	return c.authAPI
+	_ = "STUB: not implemented"
+	return *new(api.AuthorizationsAPI)
 }
 
 func (c *clientImpl) OrganizationsAPI() api.OrganizationsAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	if c.orgAPI == nil {
-		c.orgAPI = api.NewOrganizationsAPI(c.apiClient)
-	}
-	return c.orgAPI
+	_ = "STUB: not implemented"
+	return *new(api.OrganizationsAPI)
 }
 
-func (c *clientImpl) UsersAPI() api.UsersAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	if c.usersAPI == nil {
-		c.usersAPI = api.NewUsersAPI(c.apiClient, c.httpService, c.options.HTTPClient())
-	}
-	return c.usersAPI
-}
+func (c *clientImpl) UsersAPI() api.UsersAPI { _ = "STUB: not implemented"; return *new(api.UsersAPI) }
 
 func (c *clientImpl) DeleteAPI() api.DeleteAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	if c.deleteAPI == nil {
-		c.deleteAPI = api.NewDeleteAPI(c.apiClient)
-	}
-	return c.deleteAPI
+	_ = "STUB: not implemented"
+	return *new(api.DeleteAPI)
 }
 
 func (c *clientImpl) BucketsAPI() api.BucketsAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	if c.bucketsAPI == nil {
-		c.bucketsAPI = api.NewBucketsAPI(c.apiClient)
-	}
-	return c.bucketsAPI
+	_ = "STUB: not implemented"
+	return *new(api.BucketsAPI)
 }
 
 func (c *clientImpl) LabelsAPI() api.LabelsAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	if c.labelsAPI == nil {
-		c.labelsAPI = api.NewLabelsAPI(c.apiClient)
-	}
-	return c.labelsAPI
+	_ = "STUB: not implemented"
+	return *new(api.LabelsAPI)
 }
 
-func (c *clientImpl) TasksAPI() api.TasksAPI {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-	if c.tasksAPI == nil {
-		c.tasksAPI = api.NewTasksAPI(c.apiClient)
-	}
-	return c.tasksAPI
-}
+func (c *clientImpl) TasksAPI() api.TasksAPI { _ = "STUB: not implemented"; return *new(api.TasksAPI) }

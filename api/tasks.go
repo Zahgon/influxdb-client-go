@@ -6,7 +6,6 @@ package api
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"github.com/influxdata/influxdb-client-go/v2/domain"
@@ -145,367 +144,231 @@ type tasksAPI struct {
 
 // NewTasksAPI creates new instance of TasksAPI
 func NewTasksAPI(apiClient *domain.Client) TasksAPI {
-	return &tasksAPI{
-		apiClient: apiClient,
-	}
+	_ = "STUB: not implemented"
+	return *new(TasksAPI)
 }
 
 func (t *tasksAPI) FindTasks(ctx context.Context, filter *TaskFilter) ([]domain.Task, error) {
-	params := &domain.GetTasksParams{}
-	if filter != nil {
-		if filter.Name != "" {
-			params.Name = &filter.Name
-		}
-		if filter.User != "" {
-			params.User = &filter.User
-		}
-		if filter.OrgID != "" {
-			params.OrgID = &filter.OrgID
-		}
-		if filter.OrgName != "" {
-			params.Org = &filter.OrgName
-		}
-		if filter.Status != "" {
-			status := domain.GetTasksParamsStatus(filter.Status)
-			params.Status = &status
-		}
-		if filter.Limit > 0 {
-			params.Limit = &filter.Limit
-		}
-		if filter.After != "" {
-			params.After = &filter.After
-		}
-	}
-
-	response, err := t.apiClient.GetTasks(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return *response.Tasks, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) GetTask(ctx context.Context, task *domain.Task) (*domain.Task, error) {
-	return t.GetTaskByID(ctx, task.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) GetTaskByID(ctx context.Context, taskID string) (*domain.Task, error) {
-	params := &domain.GetTasksIDAllParams{
-		TaskID: taskID,
-	}
-	return t.apiClient.GetTasksID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) createTask(ctx context.Context, taskReq *domain.TaskCreateRequest) (*domain.Task, error) {
-	params := &domain.PostTasksAllParams{
-		Body: domain.PostTasksJSONRequestBody(*taskReq),
-	}
-	return t.apiClient.PostTasks(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func createTaskReqDetailed(name, flux string, every, cron *string, orgID string) *domain.TaskCreateRequest {
-	repetition := ""
-	if every != nil {
-		repetition = fmt.Sprintf("every: %s", *every)
-	} else if cron != nil {
-		repetition = fmt.Sprintf(`cron: "%s"`, *cron)
-	}
-	fullFlux := fmt.Sprintf(`option task = { name: "%s", %s } %s`, name, repetition, flux)
-	return createTaskReq(fullFlux, orgID)
+	_ = "STUB: not implemented"
+	return nil
 }
-func createTaskReq(flux string, orgID string) *domain.TaskCreateRequest {
 
-	status := domain.TaskStatusTypeActive
-	taskReq := &domain.TaskCreateRequest{
-		Flux:   flux,
-		Status: &status,
-		OrgID:  &orgID,
-	}
-	return taskReq
+func createTaskReq(flux string, orgID string) *domain.TaskCreateRequest {
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) CreateTask(ctx context.Context, task *domain.Task) (*domain.Task, error) {
-	taskReq := createTaskReqDetailed(task.Name, task.Flux, task.Every, task.Cron, task.OrgID)
-	taskReq.Description = task.Description
-	taskReq.Status = task.Status
-	return t.createTask(ctx, taskReq)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) CreateTaskWithEvery(ctx context.Context, name, flux, every, orgID string) (*domain.Task, error) {
-	taskReq := createTaskReqDetailed(name, flux, &every, nil, orgID)
-	return t.createTask(ctx, taskReq)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) CreateTaskWithCron(ctx context.Context, name, flux, cron, orgID string) (*domain.Task, error) {
-	taskReq := createTaskReqDetailed(name, flux, nil, &cron, orgID)
-	return t.createTask(ctx, taskReq)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) CreateTaskByFlux(ctx context.Context, flux, orgID string) (*domain.Task, error) {
-	taskReq := createTaskReq(flux, orgID)
-	return t.createTask(ctx, taskReq)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) DeleteTask(ctx context.Context, task *domain.Task) error {
-	return t.DeleteTaskWithID(ctx, task.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) DeleteTaskWithID(ctx context.Context, taskID string) error {
-	params := &domain.DeleteTasksIDAllParams{
-		TaskID: taskID,
-	}
-	return t.apiClient.DeleteTasksID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) UpdateTask(ctx context.Context, task *domain.Task) (*domain.Task, error) {
-	params := &domain.PatchTasksIDAllParams{
-		Body: domain.PatchTasksIDJSONRequestBody(domain.TaskUpdateRequest{
-			Description: task.Description,
-			Flux:        &task.Flux,
-			Name:        &task.Name,
-			Offset:      task.Offset,
-			Status:      task.Status,
-		}),
-		TaskID: task.Id,
-	}
-	if task.Every != nil {
-		params.Body.Every = task.Every
-	} else {
-		params.Body.Cron = task.Cron
-	}
-	return t.apiClient.PatchTasksID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindMembers(ctx context.Context, task *domain.Task) ([]domain.ResourceMember, error) {
-	return t.FindMembersWithID(ctx, task.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindMembersWithID(ctx context.Context, taskID string) ([]domain.ResourceMember, error) {
-	params := &domain.GetTasksIDMembersAllParams{
-		TaskID: taskID,
-	}
-	response, err := t.apiClient.GetTasksIDMembers(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return *response.Users, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) AddMember(ctx context.Context, task *domain.Task, user *domain.User) (*domain.ResourceMember, error) {
-	return t.AddMemberWithID(ctx, task.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) AddMemberWithID(ctx context.Context, taskID, memberID string) (*domain.ResourceMember, error) {
-	params := &domain.PostTasksIDMembersAllParams{
-		TaskID: taskID,
-		Body:   domain.PostTasksIDMembersJSONRequestBody{Id: memberID},
-	}
-
-	return t.apiClient.PostTasksIDMembers(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) RemoveMember(ctx context.Context, task *domain.Task, user *domain.User) error {
-	return t.RemoveMemberWithID(ctx, task.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) RemoveMemberWithID(ctx context.Context, taskID, memberID string) error {
-	params := &domain.DeleteTasksIDMembersIDAllParams{
-		TaskID: taskID,
-		UserID: memberID,
-	}
-	return t.apiClient.DeleteTasksIDMembersID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) FindOwners(ctx context.Context, task *domain.Task) ([]domain.ResourceOwner, error) {
-	return t.FindOwnersWithID(ctx, task.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindOwnersWithID(ctx context.Context, taskID string) ([]domain.ResourceOwner, error) {
-	params := &domain.GetTasksIDOwnersAllParams{
-		TaskID: taskID,
-	}
-	response, err := t.apiClient.GetTasksIDOwners(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return *response.Users, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) AddOwner(ctx context.Context, task *domain.Task, user *domain.User) (*domain.ResourceOwner, error) {
-	return t.AddOwnerWithID(ctx, task.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) AddOwnerWithID(ctx context.Context, taskID, memberID string) (*domain.ResourceOwner, error) {
-	params := &domain.PostTasksIDOwnersAllParams{
-		Body:   domain.PostTasksIDOwnersJSONRequestBody{Id: memberID},
-		TaskID: taskID,
-	}
-	return t.apiClient.PostTasksIDOwners(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) RemoveOwner(ctx context.Context, task *domain.Task, user *domain.User) error {
-	return t.RemoveOwnerWithID(ctx, task.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) RemoveOwnerWithID(ctx context.Context, taskID, memberID string) error {
-	params := &domain.DeleteTasksIDOwnersIDAllParams{
-		TaskID: taskID,
-		UserID: memberID,
-	}
-	return t.apiClient.DeleteTasksIDOwnersID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) FindRuns(ctx context.Context, task *domain.Task, filter *RunFilter) ([]domain.Run, error) {
-	return t.FindRunsWithID(ctx, task.Id, filter)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindRunsWithID(ctx context.Context, taskID string, filter *RunFilter) ([]domain.Run, error) {
-	params := &domain.GetTasksIDRunsAllParams{TaskID: taskID}
-	if filter != nil {
-		if !filter.AfterTime.IsZero() {
-			params.AfterTime = &filter.AfterTime
-		}
-		if !filter.BeforeTime.IsZero() {
-			params.BeforeTime = &filter.BeforeTime
-		}
-		if filter.Limit > 0 {
-			params.Limit = &filter.Limit
-		}
-		if filter.After != "" {
-			params.After = &filter.After
-		}
-	}
-	response, err := t.apiClient.GetTasksIDRuns(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return *response.Runs, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) GetRun(ctx context.Context, run *domain.Run) (*domain.Run, error) {
-	return t.GetRunByID(ctx, *run.TaskID, *run.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) GetRunByID(ctx context.Context, taskID, runID string) (*domain.Run, error) {
-	params := &domain.GetTasksIDRunsIDAllParams{
-		TaskID: taskID,
-		RunID:  runID,
-	}
-	return t.apiClient.GetTasksIDRunsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindRunLogs(ctx context.Context, run *domain.Run) ([]domain.LogEvent, error) {
-	return t.FindRunLogsWithID(ctx, *run.TaskID, *run.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
 func (t *tasksAPI) FindRunLogsWithID(ctx context.Context, taskID, runID string) ([]domain.LogEvent, error) {
-	params := &domain.GetTasksIDRunsIDLogsAllParams{
-		TaskID: taskID,
-		RunID:  runID,
-	}
-	response, err := t.apiClient.GetTasksIDRunsIDLogs(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	if response.Events == nil {
-		return nil, fmt.Errorf("logs for task '%s' run '%s 'not found", taskID, runID)
-	}
-	return *response.Events, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) RunManually(ctx context.Context, task *domain.Task) (*domain.Run, error) {
-	return t.RunManuallyWithID(ctx, task.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) RunManuallyWithID(ctx context.Context, taskID string) (*domain.Run, error) {
-	params := &domain.PostTasksIDRunsAllParams{
-		TaskID: taskID,
-	}
-	return t.apiClient.PostTasksIDRuns(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) RetryRun(ctx context.Context, run *domain.Run) (*domain.Run, error) {
-	return t.RetryRunWithID(ctx, *run.TaskID, *run.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) RetryRunWithID(ctx context.Context, taskID, runID string) (*domain.Run, error) {
-	params := &domain.PostTasksIDRunsIDRetryAllParams{
-		TaskID: taskID,
-		RunID:  runID,
-	}
-	return t.apiClient.PostTasksIDRunsIDRetry(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) CancelRun(ctx context.Context, run *domain.Run) error {
-	return t.CancelRunWithID(ctx, *run.TaskID, *run.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) CancelRunWithID(ctx context.Context, taskID, runID string) error {
-	params := &domain.DeleteTasksIDRunsIDAllParams{
-		TaskID: taskID,
-		RunID:  runID,
-	}
-	return t.apiClient.DeleteTasksIDRunsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) FindLogs(ctx context.Context, task *domain.Task) ([]domain.LogEvent, error) {
-	return t.FindLogsWithID(ctx, task.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindLogsWithID(ctx context.Context, taskID string) ([]domain.LogEvent, error) {
-	params := &domain.GetTasksIDLogsAllParams{
-		TaskID: taskID,
-	}
-	response, err := t.apiClient.GetTasksIDLogs(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	if response.Events == nil {
-		return nil, fmt.Errorf("logs for task '%s' not found", taskID)
-	}
-	return *response.Events, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindLabels(ctx context.Context, task *domain.Task) ([]domain.Label, error) {
-	return t.FindLabelsWithID(ctx, task.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) FindLabelsWithID(ctx context.Context, taskID string) ([]domain.Label, error) {
-	params := &domain.GetTasksIDLabelsAllParams{
-		TaskID: taskID,
-	}
-	response, err := t.apiClient.GetTasksIDLabels(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	if response.Labels == nil {
-		return nil, fmt.Errorf("lables for task '%s' not found", taskID)
-	}
-	return *response.Labels, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) AddLabel(ctx context.Context, task *domain.Task, label *domain.Label) (*domain.Label, error) {
-	return t.AddLabelWithID(ctx, task.Id, *label.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) AddLabelWithID(ctx context.Context, taskID, labelID string) (*domain.Label, error) {
-	params := &domain.PostTasksIDLabelsAllParams{
-		Body:   domain.PostTasksIDLabelsJSONRequestBody{LabelID: &labelID},
-		TaskID: taskID,
-	}
-	response, err := t.apiClient.PostTasksIDLabels(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Label, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *tasksAPI) RemoveLabel(ctx context.Context, task *domain.Task, label *domain.Label) error {
-	return t.RemoveLabelWithID(ctx, task.Id, *label.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *tasksAPI) RemoveLabelWithID(ctx context.Context, taskID, labelID string) error {
-	params := &domain.DeleteTasksIDLabelsIDAllParams{
-		TaskID:  taskID,
-		LabelID: labelID,
-	}
-	return t.apiClient.DeleteTasksIDLabelsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }

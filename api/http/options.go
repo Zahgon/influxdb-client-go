@@ -6,9 +6,7 @@ package http
 
 import (
 	"crypto/tls"
-	"net"
 	"net/http"
-	"time"
 )
 
 // Options holds http configuration properties for communicating with InfluxDB server
@@ -32,29 +30,7 @@ type Options struct {
 // SetHTTPClient or it will construct a default client using the
 // other configured options.
 // HTTPClient panics if SetHTTPDoer was called.
-func (o *Options) HTTPClient() *http.Client {
-	if o.doer != nil {
-		panic("HTTPClient called after SetHTTPDoer")
-	}
-	if o.httpClient == nil {
-		o.httpClient = &http.Client{
-			Timeout: time.Second * time.Duration(o.HTTPRequestTimeout()),
-			Transport: &http.Transport{
-				Proxy: http.ProxyFromEnvironment,
-				DialContext: (&net.Dialer{
-					Timeout: 5 * time.Second,
-				}).DialContext,
-				TLSHandshakeTimeout: 5 * time.Second,
-				TLSClientConfig:     o.TLSConfig(),
-				MaxIdleConns:        100,
-				MaxIdleConnsPerHost: 100,
-				IdleConnTimeout:     90 * time.Second,
-			},
-		}
-		o.ownClient = true
-	}
-	return o.httpClient
-}
+func (o *Options) HTTPClient() *http.Client { _ = "STUB: not implemented"; return nil }
 
 // SetHTTPClient will configure the http.Client that is used
 // for HTTP requests. If set to nil, an HTTPClient will be
@@ -63,18 +39,16 @@ func (o *Options) HTTPClient() *http.Client {
 // Setting the HTTPClient will cause the other HTTP options
 // to be ignored.
 // In case of UsersAPI.SignIn() is used, HTTPClient.Jar will be used for storing session cookie.
-func (o *Options) SetHTTPClient(c *http.Client) *Options {
-	o.httpClient = c
-	o.ownClient = false
-	return o
-}
+func (o *Options) SetHTTPClient(c *http.Client) *Options { _ = "STUB: not implemented"; return nil }
 
 // OwnHTTPClient returns true of HTTP client was created internally. False if it was set externally.
 func (o *Options) OwnHTTPClient() bool {
-	return o.ownClient
+	_ = "STUB: not implemented"
+
+	// Doer allows proving custom Do for HTTP operations
+	return false
 }
 
-// Doer allows proving custom Do for HTTP operations
 type Doer interface {
 	Do(*http.Request) (*http.Response, error)
 }
@@ -84,56 +58,45 @@ type Doer interface {
 //
 // Setting the HTTPDoer will cause the other HTTP options
 // to be ignored.
-func (o *Options) SetHTTPDoer(d Doer) *Options {
-	if d != nil {
-		o.doer = d
-		o.ownClient = false
-	}
-	return o
-}
+func (o *Options) SetHTTPDoer(d Doer) *Options { _ = "STUB: not implemented"; return nil }
 
 // HTTPDoer returns actual Doer if set, or http.Client
-func (o *Options) HTTPDoer() Doer {
-	if o.doer != nil {
-		return o.doer
-	}
-	return o.HTTPClient()
-}
+func (o *Options) HTTPDoer() Doer { _ = "STUB: not implemented"; return *new(Doer) }
 
 // TLSConfig returns tls.Config
 func (o *Options) TLSConfig() *tls.Config {
-	return o.tlsConfig
+	_ = "STUB: not implemented"
+
+	// SetTLSConfig sets TLS configuration for secure connection
+	return nil
 }
 
-// SetTLSConfig sets TLS configuration for secure connection
 func (o *Options) SetTLSConfig(tlsConfig *tls.Config) *Options {
-	o.tlsConfig = tlsConfig
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // HTTPRequestTimeout returns HTTP request timeout
-func (o *Options) HTTPRequestTimeout() uint {
-	return o.httpRequestTimeout
-}
+func (o *Options) HTTPRequestTimeout() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetHTTPRequestTimeout sets HTTP request timeout in sec
 func (o *Options) SetHTTPRequestTimeout(httpRequestTimeout uint) *Options {
-	o.httpRequestTimeout = httpRequestTimeout
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ApplicationName returns application name used in the User-Agent HTTP header
 func (o *Options) ApplicationName() string {
-	return o.appName
+	_ = "STUB: not implemented"
+
+	// SetApplicationName sets an application name to the User-Agent HTTP header
+	return ""
 }
 
-// SetApplicationName sets an application name to the User-Agent HTTP header
 func (o *Options) SetApplicationName(appName string) *Options {
-	o.appName = appName
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DefaultOptions returns Options object with default values
-func DefaultOptions() *Options {
-	return &Options{httpRequestTimeout: 20}
-}
+func DefaultOptions() *Options { _ = "STUB: not implemented"; return nil }

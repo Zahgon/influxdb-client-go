@@ -56,144 +56,119 @@ type Consistency string
 
 // BatchSize returns size of batch
 func (o *Options) BatchSize() uint {
-	return o.batchSize
+	_ = "STUB: not implemented"
+
+	// SetBatchSize sets number of points sent in single request
+	return 0
 }
 
-// SetBatchSize sets number of points sent in single request
-func (o *Options) SetBatchSize(batchSize uint) *Options {
-	o.batchSize = batchSize
-	return o
-}
+func (o *Options) SetBatchSize(batchSize uint) *Options { _ = "STUB: not implemented"; return nil }
 
 // FlushInterval returns flush interval in ms
-func (o *Options) FlushInterval() uint {
-	return o.flushInterval
-}
+func (o *Options) FlushInterval() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetFlushInterval sets flush interval in ms in which is buffer flushed if it has not been already written
 func (o *Options) SetFlushInterval(flushIntervalMs uint) *Options {
-	o.flushInterval = flushIntervalMs
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // RetryInterval returns the default retry interval in ms, if not sent by server. Default 5,000.
-func (o *Options) RetryInterval() uint {
-	return o.retryInterval
-}
+func (o *Options) RetryInterval() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetRetryInterval sets the time to wait before retry unsuccessful write in ms, if not sent by server
 func (o *Options) SetRetryInterval(retryIntervalMs uint) *Options {
-	o.retryInterval = retryIntervalMs
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaxRetries returns maximum count of retry attempts of failed writes, default 5.
-func (o *Options) MaxRetries() uint {
-	return o.maxRetries
-}
+func (o *Options) MaxRetries() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetMaxRetries sets maximum count of retry attempts of failed writes.
 // Setting zero value disables retry strategy.
-func (o *Options) SetMaxRetries(maxRetries uint) *Options {
-	o.maxRetries = maxRetries
-	return o
-}
+func (o *Options) SetMaxRetries(maxRetries uint) *Options { _ = "STUB: not implemented"; return nil }
 
 // RetryBufferLimit returns retry buffer limit.
-func (o *Options) RetryBufferLimit() uint {
-	return o.retryBufferLimit
-}
+func (o *Options) RetryBufferLimit() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetRetryBufferLimit sets maximum number of points to keep for retry. Should be multiple of BatchSize.
 func (o *Options) SetRetryBufferLimit(retryBufferLimit uint) *Options {
-	o.retryBufferLimit = retryBufferLimit
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaxRetryInterval returns the maximum delay between each retry attempt in milliseconds, default 125,000.
-func (o *Options) MaxRetryInterval() uint {
-	return o.maxRetryInterval
-}
+func (o *Options) MaxRetryInterval() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetMaxRetryInterval sets the maximum delay between each retry attempt in millisecond
 func (o *Options) SetMaxRetryInterval(maxRetryIntervalMs uint) *Options {
-	o.maxRetryInterval = maxRetryIntervalMs
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaxRetryTime returns the maximum total retry timeout in millisecond, default 180,000.
-func (o *Options) MaxRetryTime() uint {
-	return o.maxRetryTime
-}
+func (o *Options) MaxRetryTime() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetMaxRetryTime sets the maximum total retry timeout in millisecond.
 func (o *Options) SetMaxRetryTime(maxRetryTimeMs uint) *Options {
-	o.maxRetryTime = maxRetryTimeMs
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ExponentialBase returns the base for the exponential retry delay. Default 2.
-func (o *Options) ExponentialBase() uint {
-	return o.exponentialBase
-}
+func (o *Options) ExponentialBase() uint { _ = "STUB: not implemented"; return 0 }
 
 // SetExponentialBase sets the base for the exponential retry delay.
 func (o *Options) SetExponentialBase(retryExponentialBase uint) *Options {
-	o.exponentialBase = retryExponentialBase
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Precision returns time precision for writes
 func (o *Options) Precision() time.Duration {
-	return o.precision
+	_ = "STUB: not implemented"
+
+	// SetPrecision sets time precision to use in writes for timestamp. In unit of duration: time.Nanosecond, time.Microsecond, time.Millisecond, time.Second
+	return *new(time.Duration)
 }
 
-// SetPrecision sets time precision to use in writes for timestamp. In unit of duration: time.Nanosecond, time.Microsecond, time.Millisecond, time.Second
 func (o *Options) SetPrecision(precision time.Duration) *Options {
-	o.precision = precision
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // UseGZip returns true if write request are gzip`ed
 func (o *Options) UseGZip() bool {
-	return o.useGZip
+	_ = "STUB: not implemented"
+
+	// SetUseGZip specifies whether to use GZip compression in write requests.
+	return false
 }
 
-// SetUseGZip specifies whether to use GZip compression in write requests.
-func (o *Options) SetUseGZip(useGZip bool) *Options {
-	o.useGZip = useGZip
-	return o
-}
+func (o *Options) SetUseGZip(useGZip bool) *Options { _ = "STUB: not implemented"; return nil }
 
 // AddDefaultTag adds a default tag. DefaultTags are added to each written point.
 // If a tag with the same key already exist it is overwritten.
 // If a point already defines such a tag, it is left unchanged.
-func (o *Options) AddDefaultTag(key, value string) *Options {
-	o.DefaultTags()[key] = value
-	return o
-}
+func (o *Options) AddDefaultTag(key, value string) *Options { _ = "STUB: not implemented"; return nil }
 
 // DefaultTags returns set of default tags
-func (o *Options) DefaultTags() map[string]string {
-	if o.defaultTags == nil {
-		o.defaultTags = make(map[string]string)
-	}
-	return o.defaultTags
-}
+func (o *Options) DefaultTags() map[string]string { _ = "STUB: not implemented"; return nil }
 
 // Consistency returns consistency for param value
 func (o *Options) Consistency() Consistency {
-	return o.consistency
+	_ = "STUB: not implemented"
+	return *
+
+	// SetConsistency allows setting InfluxDB Enterprise write consistency, as explained in https://docs.influxdata.com/enterprise_influxdb/v1.9/concepts/clustering/#write-consistency */
+	new(Consistency)
 }
 
-// SetConsistency allows setting InfluxDB Enterprise write consistency, as explained in https://docs.influxdata.com/enterprise_influxdb/v1.9/concepts/clustering/#write-consistency */
 func (o *Options) SetConsistency(consistency Consistency) *Options {
-	o.consistency = consistency
-	return o
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DefaultOptions returns Options object with default values
-func DefaultOptions() *Options {
-	return &Options{batchSize: 5_000, flushInterval: 1_000, precision: time.Nanosecond, useGZip: false, retryBufferLimit: 50_000, defaultTags: make(map[string]string),
-		maxRetries: 5, retryInterval: 5_000, maxRetryInterval: 125_000, maxRetryTime: 180_000, exponentialBase: 2}
-}
+func DefaultOptions() *Options { _ = "STUB: not implemented"; return nil }

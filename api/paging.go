@@ -28,42 +28,32 @@ type Paging struct {
 }
 
 // defaultPagingOptions returns default paging options: offset 0, limit 0 (not applied), default sorting, ascending
-func defaultPaging() *Paging {
-	return &Paging{limit: 0, offset: 0, sortBy: "", descending: false, after: ""}
-}
+func defaultPaging() *Paging { _ = "STUB: not implemented"; return nil }
 
 // PagingWithLimit sets limit option - maximum number of items returned.
-func PagingWithLimit(limit int) PagingOption {
-	return func(p *Paging) {
-		p.limit = domain.Limit(limit)
-	}
-}
+func PagingWithLimit(limit int) PagingOption { _ = "STUB: not implemented"; return *new(PagingOption) }
 
 // PagingWithOffset set starting offset for returning items. Default 0.
 func PagingWithOffset(offset int) PagingOption {
-	return func(p *Paging) {
-		p.offset = domain.Offset(offset)
-	}
+	_ = "STUB: not implemented"
+	return *new(PagingOption)
 }
 
 // PagingWithSortBy sets field name which should be used for sorting
 func PagingWithSortBy(sortBy string) PagingOption {
-	return func(p *Paging) {
-		p.sortBy = sortBy
-	}
+	_ = "STUB: not implemented"
+	return *new(PagingOption)
 }
 
 // PagingWithDescending changes sorting direction
 func PagingWithDescending(descending bool) PagingOption {
-	return func(p *Paging) {
-		p.descending = domain.Descending(descending)
-	}
+	_ = "STUB: not implemented"
+	return *new(PagingOption)
 }
 
 // PagingWithAfter set after option - the last resource ID from which to seek from (but not including).
 // This is to be used instead of `offset`.
 func PagingWithAfter(after string) PagingOption {
-	return func(p *Paging) {
-		p.after = domain.After(after)
-	}
+	_ = "STUB: not implemented"
+	return *new(PagingOption)
 }

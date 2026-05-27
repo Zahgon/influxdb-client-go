@@ -6,7 +6,6 @@
 package gzip
 
 import (
-	"compress/gzip"
 	"io"
 	"sync"
 )
@@ -18,11 +17,9 @@ type ReadWaitCloser struct {
 }
 
 // Close closes underlying reader and waits for finishing operations
-func (r *ReadWaitCloser) Close() error {
-	err := r.pipeReader.Close()
-	r.wg.Wait() // wait for the gzip goroutine finish
-	return err
-}
+func (r *ReadWaitCloser) Close() error { _ = "STUB: not implemented"; return nil }
+
+// wait for the gzip goroutine finish
 
 // CompressWithGzip takes an io.Reader as input and pipes
 // it through a gzip.Writer returning an io.Reader containing
@@ -30,23 +27,9 @@ func (r *ReadWaitCloser) Close() error {
 // An error is returned if passing data to the gzip.Writer fails
 // this is shamelessly stolen from https://github.com/influxdata/telegraf
 func CompressWithGzip(data io.Reader) (io.ReadCloser, error) {
-	pipeReader, pipeWriter := io.Pipe()
-	gzipWriter := gzip.NewWriter(pipeWriter)
-
-	rc := &ReadWaitCloser{
-		pipeReader: pipeReader,
-	}
-
-	rc.wg.Add(1)
-	var err error
-	go func() {
-		_, err = io.Copy(gzipWriter, data)
-		gzipWriter.Close()
-		// subsequent reads from the read half of the pipe will
-		// return no bytes and the error err, or EOF if err is nil.
-		pipeWriter.CloseWithError(err)
-		rc.wg.Done()
-	}()
-
-	return pipeReader, err
+	_ = "STUB: not implemented"
+	return *new(io.ReadCloser), nil
 }
+
+// subsequent reads from the read half of the pipe will
+// return no bytes and the error err, or EOF if err is nil.

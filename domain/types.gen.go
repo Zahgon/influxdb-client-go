@@ -4,8 +4,6 @@
 package domain
 
 import (
-	"encoding/json"
-	"fmt"
 	"time"
 )
 
@@ -7832,635 +7830,254 @@ type PostVariablesIDLabelsJSONRequestBody PostVariablesIDLabelsJSONBody
 // Getter for additional properties for ColorMapping. Returns the specified
 // element and whether it was found
 func (a ColorMapping) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for ColorMapping
-func (a *ColorMapping) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
+func (a *ColorMapping) Set(fieldName string, value string) { _ = "STUB: not implemented"; return }
 
 // Override default JSON handling for ColorMapping to handle AdditionalProperties
-func (a *ColorMapping) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
+func (a *ColorMapping) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
 // Override default JSON handling for ColorMapping to handle AdditionalProperties
-func (a ColorMapping) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
+func (a ColorMapping) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Getter for additional properties for Flags. Returns the specified
 // element and whether it was found
 func (a Flags) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return nil, false
 }
 
 // Setter for additional properties for Flags
-func (a *Flags) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
+func (a *Flags) Set(fieldName string, value interface{}) { _ = "STUB: not implemented"; return }
 
 // Override default JSON handling for Flags to handle AdditionalProperties
-func (a *Flags) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
+func (a *Flags) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
 // Override default JSON handling for Flags to handle AdditionalProperties
-func (a Flags) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
+func (a Flags) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Getter for additional properties for FluxSuggestion_Params. Returns the specified
 // element and whether it was found
 func (a FluxSuggestion_Params) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for FluxSuggestion_Params
 func (a *FluxSuggestion_Params) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
+	_ = "STUB: not implemented"
+	return
 }
 
 // Override default JSON handling for FluxSuggestion_Params to handle AdditionalProperties
 func (a *FluxSuggestion_Params) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Override default JSON handling for FluxSuggestion_Params to handle AdditionalProperties
 func (a FluxSuggestion_Params) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Getter for additional properties for HTTPNotificationEndpoint_Headers. Returns the specified
 // element and whether it was found
 func (a HTTPNotificationEndpoint_Headers) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for HTTPNotificationEndpoint_Headers
 func (a *HTTPNotificationEndpoint_Headers) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
+	_ = "STUB: not implemented"
+	return
 }
 
 // Override default JSON handling for HTTPNotificationEndpoint_Headers to handle AdditionalProperties
 func (a *HTTPNotificationEndpoint_Headers) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Override default JSON handling for HTTPNotificationEndpoint_Headers to handle AdditionalProperties
 func (a HTTPNotificationEndpoint_Headers) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Getter for additional properties for Label_Properties. Returns the specified
 // element and whether it was found
 func (a Label_Properties) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for Label_Properties
-func (a *Label_Properties) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
+func (a *Label_Properties) Set(fieldName string, value string) { _ = "STUB: not implemented"; return }
 
 // Override default JSON handling for Label_Properties to handle AdditionalProperties
-func (a *Label_Properties) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
+func (a *Label_Properties) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
 // Override default JSON handling for Label_Properties to handle AdditionalProperties
-func (a Label_Properties) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
+func (a Label_Properties) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Getter for additional properties for LabelCreateRequest_Properties. Returns the specified
 // element and whether it was found
 func (a LabelCreateRequest_Properties) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for LabelCreateRequest_Properties
 func (a *LabelCreateRequest_Properties) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
+	_ = "STUB: not implemented"
+	return
 }
 
 // Override default JSON handling for LabelCreateRequest_Properties to handle AdditionalProperties
 func (a *LabelCreateRequest_Properties) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Override default JSON handling for LabelCreateRequest_Properties to handle AdditionalProperties
 func (a LabelCreateRequest_Properties) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Getter for additional properties for LabelUpdate_Properties. Returns the specified
 // element and whether it was found
 func (a LabelUpdate_Properties) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for LabelUpdate_Properties
 func (a *LabelUpdate_Properties) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
+	_ = "STUB: not implemented"
+	return
 }
 
 // Override default JSON handling for LabelUpdate_Properties to handle AdditionalProperties
 func (a *LabelUpdate_Properties) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Override default JSON handling for LabelUpdate_Properties to handle AdditionalProperties
 func (a LabelUpdate_Properties) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Getter for additional properties for MapVariableProperties_Values. Returns the specified
 // element and whether it was found
 func (a MapVariableProperties_Values) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for MapVariableProperties_Values
 func (a *MapVariableProperties_Values) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
+	_ = "STUB: not implemented"
+	return
 }
 
 // Override default JSON handling for MapVariableProperties_Values to handle AdditionalProperties
 func (a *MapVariableProperties_Values) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Override default JSON handling for MapVariableProperties_Values to handle AdditionalProperties
 func (a MapVariableProperties_Values) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Getter for additional properties for Query_Params. Returns the specified
 // element and whether it was found
 func (a Query_Params) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return nil, false
 }
 
 // Setter for additional properties for Query_Params
-func (a *Query_Params) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
+func (a *Query_Params) Set(fieldName string, value interface{}) { _ = "STUB: not implemented"; return }
 
 // Override default JSON handling for Query_Params to handle AdditionalProperties
-func (a *Query_Params) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
+func (a *Query_Params) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
 // Override default JSON handling for Query_Params to handle AdditionalProperties
-func (a Query_Params) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
+func (a Query_Params) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Getter for additional properties for Secrets. Returns the specified
 // element and whether it was found
 func (a Secrets) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for Secrets
-func (a *Secrets) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
+func (a *Secrets) Set(fieldName string, value string) { _ = "STUB: not implemented"; return }
 
 // Override default JSON handling for Secrets to handle AdditionalProperties
-func (a *Secrets) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
+func (a *Secrets) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
 // Override default JSON handling for Secrets to handle AdditionalProperties
-func (a Secrets) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
+func (a Secrets) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Getter for additional properties for TemplateApply_EnvRefs. Returns the specified
 // element and whether it was found
 func (a TemplateApply_EnvRefs) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return nil, false
 }
 
 // Setter for additional properties for TemplateApply_EnvRefs
 func (a *TemplateApply_EnvRefs) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
+	_ = "STUB: not implemented"
+	return
 }
 
 // Override default JSON handling for TemplateApply_EnvRefs to handle AdditionalProperties
 func (a *TemplateApply_EnvRefs) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Override default JSON handling for TemplateApply_EnvRefs to handle AdditionalProperties
 func (a TemplateApply_EnvRefs) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Getter for additional properties for TemplateApply_Secrets. Returns the specified
 // element and whether it was found
 func (a TemplateApply_Secrets) Get(fieldName string) (value string, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
+	_ = "STUB: not implemented"
+	return "", false
 }
 
 // Setter for additional properties for TemplateApply_Secrets
 func (a *TemplateApply_Secrets) Set(fieldName string, value string) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]string)
-	}
-	a.AdditionalProperties[fieldName] = value
+	_ = "STUB: not implemented"
+	return
 }
 
 // Override default JSON handling for TemplateApply_Secrets to handle AdditionalProperties
 func (a *TemplateApply_Secrets) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]string)
-		for fieldName, fieldBuf := range object {
-			var fieldVal string
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Override default JSON handling for TemplateApply_Secrets to handle AdditionalProperties
 func (a TemplateApply_Secrets) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
+	_ = "STUB: not implemented"
+	return nil, nil
 }

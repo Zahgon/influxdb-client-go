@@ -6,7 +6,7 @@ package api
 
 import (
 	"context"
-	"fmt"
+
 	"github.com/influxdata/influxdb-client-go/v2/domain"
 )
 
@@ -69,207 +69,136 @@ type bucketsAPI struct {
 
 // NewBucketsAPI creates new instance of BucketsAPI
 func NewBucketsAPI(apiClient *domain.Client) BucketsAPI {
-	return &bucketsAPI{
-		apiClient: apiClient,
-	}
+	_ = "STUB: not implemented"
+	return *new(BucketsAPI)
 }
 
 func (b *bucketsAPI) GetBuckets(ctx context.Context, pagingOptions ...PagingOption) (*[]domain.Bucket, error) {
-	return b.getBuckets(ctx, nil, pagingOptions...)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) getBuckets(ctx context.Context, params *domain.GetBucketsParams, pagingOptions ...PagingOption) (*[]domain.Bucket, error) {
-	if params == nil {
-		params = &domain.GetBucketsParams{}
-	}
-	options := defaultPaging()
-	for _, opt := range pagingOptions {
-		opt(options)
-	}
-	if options.limit > 0 {
-		params.Limit = &options.limit
-	}
-	params.Offset = &options.offset
-
-	response, err := b.apiClient.GetBuckets(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Buckets, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) FindBucketByName(ctx context.Context, bucketName string) (*domain.Bucket, error) {
-	params := &domain.GetBucketsParams{Name: &bucketName}
-	response, err := b.apiClient.GetBuckets(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	if response.Buckets != nil && len(*response.Buckets) > 0 {
-		return &(*response.Buckets)[0], nil
-	}
-	return nil, fmt.Errorf("bucket '%s' not found", bucketName)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) FindBucketByID(ctx context.Context, bucketID string) (*domain.Bucket, error) {
-	params := &domain.GetBucketsIDAllParams{
-		BucketID: bucketID,
-	}
-	return b.apiClient.GetBucketsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) FindBucketsByOrgID(ctx context.Context, orgID string, pagingOptions ...PagingOption) (*[]domain.Bucket, error) {
-	params := &domain.GetBucketsParams{OrgID: &orgID}
-	return b.getBuckets(ctx, params, pagingOptions...)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) FindBucketsByOrgName(ctx context.Context, orgName string, pagingOptions ...PagingOption) (*[]domain.Bucket, error) {
-	params := &domain.GetBucketsParams{Org: &orgName}
-	return b.getBuckets(ctx, params, pagingOptions...)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) createBucket(ctx context.Context, bucketReq *domain.PostBucketRequest) (*domain.Bucket, error) {
-	params := &domain.PostBucketsAllParams{
-		Body: domain.PostBucketsJSONRequestBody(*bucketReq),
-	}
-	return b.apiClient.PostBuckets(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) CreateBucket(ctx context.Context, bucket *domain.Bucket) (*domain.Bucket, error) {
-	bucketReq := &domain.PostBucketRequest{
-		Description:    bucket.Description,
-		Name:           bucket.Name,
-		OrgID:          *bucket.OrgID,
-		RetentionRules: &bucket.RetentionRules,
-		Rp:             bucket.Rp,
-	}
-	return b.createBucket(ctx, bucketReq)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) CreateBucketWithNameWithID(ctx context.Context, orgID, bucketName string, rules ...domain.RetentionRule) (*domain.Bucket, error) {
-	rs := domain.RetentionRules(rules)
-	bucket := &domain.PostBucketRequest{Name: bucketName, OrgID: orgID, RetentionRules: &rs}
-	return b.createBucket(ctx, bucket)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
 func (b *bucketsAPI) CreateBucketWithName(ctx context.Context, org *domain.Organization, bucketName string, rules ...domain.RetentionRule) (*domain.Bucket, error) {
-	return b.CreateBucketWithNameWithID(ctx, *org.Id, bucketName, rules...)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) DeleteBucket(ctx context.Context, bucket *domain.Bucket) error {
-	return b.DeleteBucketWithID(ctx, *bucket.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (b *bucketsAPI) DeleteBucketWithID(ctx context.Context, bucketID string) error {
-	params := &domain.DeleteBucketsIDAllParams{
-		BucketID: bucketID,
-	}
-	return b.apiClient.DeleteBucketsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (b *bucketsAPI) UpdateBucket(ctx context.Context, bucket *domain.Bucket) (*domain.Bucket, error) {
-	params := &domain.PatchBucketsIDAllParams{
-		Body: domain.PatchBucketsIDJSONRequestBody{
-			Description:    bucket.Description,
-			Name:           &bucket.Name,
-			RetentionRules: retentionRulesToPatchRetentionRules(&bucket.RetentionRules),
-		},
-		BucketID: *bucket.Id,
-	}
-	return b.apiClient.PatchBucketsID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) GetMembers(ctx context.Context, bucket *domain.Bucket) (*[]domain.ResourceMember, error) {
-	return b.GetMembersWithID(ctx, *bucket.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) GetMembersWithID(ctx context.Context, bucketID string) (*[]domain.ResourceMember, error) {
-	params := &domain.GetBucketsIDMembersAllParams{
-		BucketID: bucketID,
-	}
-	response, err := b.apiClient.GetBucketsIDMembers(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Users, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) AddMember(ctx context.Context, bucket *domain.Bucket, user *domain.User) (*domain.ResourceMember, error) {
-	return b.AddMemberWithID(ctx, *bucket.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) AddMemberWithID(ctx context.Context, bucketID, memberID string) (*domain.ResourceMember, error) {
-	params := &domain.PostBucketsIDMembersAllParams{
-		BucketID: bucketID,
-		Body:     domain.PostBucketsIDMembersJSONRequestBody{Id: memberID},
-	}
-	return b.apiClient.PostBucketsIDMembers(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) RemoveMember(ctx context.Context, bucket *domain.Bucket, user *domain.User) error {
-	return b.RemoveMemberWithID(ctx, *bucket.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (b *bucketsAPI) RemoveMemberWithID(ctx context.Context, bucketID, memberID string) error {
-	params := &domain.DeleteBucketsIDMembersIDAllParams{
-		BucketID: bucketID,
-		UserID:   memberID,
-	}
-	return b.apiClient.DeleteBucketsIDMembersID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (b *bucketsAPI) GetOwners(ctx context.Context, bucket *domain.Bucket) (*[]domain.ResourceOwner, error) {
-	return b.GetOwnersWithID(ctx, *bucket.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) GetOwnersWithID(ctx context.Context, bucketID string) (*[]domain.ResourceOwner, error) {
-	params := &domain.GetBucketsIDOwnersAllParams{
-		BucketID: bucketID,
-	}
-	response, err := b.apiClient.GetBucketsIDOwners(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	return response.Users, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) AddOwner(ctx context.Context, bucket *domain.Bucket, user *domain.User) (*domain.ResourceOwner, error) {
-	return b.AddOwnerWithID(ctx, *bucket.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) AddOwnerWithID(ctx context.Context, bucketID, memberID string) (*domain.ResourceOwner, error) {
-	params := &domain.PostBucketsIDOwnersAllParams{
-		BucketID: bucketID,
-		Body:     domain.PostBucketsIDOwnersJSONRequestBody{Id: memberID},
-	}
-	return b.apiClient.PostBucketsIDOwners(ctx, params)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (b *bucketsAPI) RemoveOwner(ctx context.Context, bucket *domain.Bucket, user *domain.User) error {
-	return b.RemoveOwnerWithID(ctx, *bucket.Id, *user.Id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (b *bucketsAPI) RemoveOwnerWithID(ctx context.Context, bucketID, memberID string) error {
-	params := &domain.DeleteBucketsIDOwnersIDAllParams{
-		BucketID: bucketID,
-		UserID:   memberID,
-	}
-	return b.apiClient.DeleteBucketsIDOwnersID(ctx, params)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func retentionRulesToPatchRetentionRules(rrs *domain.RetentionRules) *domain.PatchRetentionRules {
-	if rrs == nil {
-		return nil
-	}
-	prrs := make([]domain.PatchRetentionRule, len(*rrs))
-	for i, rr := range *rrs {
-		prrs[i] = domain.PatchRetentionRule{
-			EverySeconds:              rr.EverySeconds,
-			ShardGroupDurationSeconds: rr.ShardGroupDurationSeconds,
-		}
-		if rr.Type != nil {
-			rrt := domain.PatchRetentionRuleType(*rr.Type)
-			prrs[i].Type = &rrt
-		}
-	}
-	dprrs := domain.PatchRetentionRules(prrs)
-	return &dprrs
+	_ = "STUB: not implemented"
+	return nil
 }

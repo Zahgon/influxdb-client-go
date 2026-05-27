@@ -6,17 +6,13 @@
 package test
 
 import (
-	"compress/gzip"
 	"context"
-	"fmt"
 	"io"
 	"net/http"
-	"strings"
 	"sync"
 	"testing"
 
 	http2 "github.com/influxdata/influxdb-client-go/v2/api/http"
-	"github.com/stretchr/testify/assert"
 )
 
 // HTTPService is http.Service implementation for tests
@@ -34,152 +30,103 @@ type HTTPService struct {
 
 // WasGzip returns true of request was in GZip format
 func (t *HTTPService) WasGzip() bool {
-	return t.wasGzip
+	_ = "STUB: not implemented"
+
+	// SetWasGzip sets wasGzip flag
+	return false
 }
 
-// SetWasGzip sets wasGzip flag
-func (t *HTTPService) SetWasGzip(wasGzip bool) {
-	t.wasGzip = wasGzip
-}
+func (t *HTTPService) SetWasGzip(wasGzip bool) { _ = "STUB: not implemented"; return }
 
 // SetRequestHandler sets custom handler for requests
 func (t *HTTPService) SetRequestHandler(fn func(url string, body io.Reader) error) {
-	t.requestHandler = fn
+	_ = "STUB: not implemented"
+	return
+
+	// ServerURL returns testing URL
 }
 
-// ServerURL returns testing URL
 func (t *HTTPService) ServerURL() string {
-	return t.serverURL
+	_ = "STUB: not implemented"
+
+	// ServerAPIURL returns testing URL
+	return ""
 }
 
-// ServerAPIURL returns testing URL
 func (t *HTTPService) ServerAPIURL() string {
-	return t.serverURL
+	_ = "STUB: not implemented"
+
+	// Authorization returns current authorization header value
+	return ""
 }
 
-// Authorization returns current authorization header value
-func (t *HTTPService) Authorization() string {
-	return t.authorization
-}
+func (t *HTTPService) Authorization() string { _ = "STUB: not implemented"; return "" }
 
 // HTTPClient returns nil for this service
 func (t *HTTPService) HTTPClient() *http.Client {
+	_ = "STUB: not implemented"
+
+	// Requests returns number of requests
 	return nil
 }
 
-// Requests returns number of requests
 func (t *HTTPService) Requests() int {
-	return t.requests
+	_ = "STUB: not implemented"
+
+	// Close clears instance
+	return 0
 }
 
-// Close clears instance
-func (t *HTTPService) Close() {
-	t.lock.Lock()
-	if len(t.lines) > 0 {
-		t.lines = t.lines[:0]
-	}
-	t.wasGzip = false
-	t.replyError = nil
-	t.requestHandler = nil
-	t.requests = 0
-	t.lock.Unlock()
-}
+func (t *HTTPService) Close() { _ = "STUB: not implemented"; return }
 
 // SetReplyError sets Error that will be returned as a response
-func (t *HTTPService) SetReplyError(replyError *http2.Error) {
-	t.lock.Lock()
-	defer t.lock.Unlock()
-	t.replyError = replyError
-}
+func (t *HTTPService) SetReplyError(replyError *http2.Error) { _ = "STUB: not implemented"; return }
 
 // ReplyError returns current reply error
-func (t *HTTPService) ReplyError() *http2.Error {
-	t.lock.Lock()
-	defer t.lock.Unlock()
-	return t.replyError
-}
+func (t *HTTPService) ReplyError() *http2.Error { _ = "STUB: not implemented"; return nil }
 
 // SetAuthorization sets authorization string
 func (t *HTTPService) SetAuthorization(_ string) {
+	_ = "STUB: not implemented"
+
+	// GetRequest does nothing for this service
+	return
 }
 
-// GetRequest does nothing for this service
 func (t *HTTPService) GetRequest(_ context.Context, _ string, _ http2.RequestCallback, _ http2.ResponseCallback) *http2.Error {
+	_ = "STUB: not implemented"
+
+	// DoHTTPRequest does nothing for this service
 	return nil
 }
 
-// DoHTTPRequest does nothing for this service
 func (t *HTTPService) DoHTTPRequest(_ *http.Request, _ http2.RequestCallback, _ http2.ResponseCallback) *http2.Error {
+	_ = "STUB: not implemented"
+
+	// DoHTTPRequestWithResponse does nothing for this service
 	return nil
 }
 
-// DoHTTPRequestWithResponse does nothing for this service
 func (t *HTTPService) DoHTTPRequestWithResponse(_ *http.Request, _ http2.RequestCallback) (*http.Response, error) {
+	_ = "STUB: not implemented"
+
+	// DoPostRequest reads http request, validates URL and stores data in the request
 	return nil, nil
 }
 
-// DoPostRequest reads http request, validates URL and stores data in the request
 func (t *HTTPService) DoPostRequest(_ context.Context, url string, body io.Reader, requestCallback http2.RequestCallback, _ http2.ResponseCallback) *http2.Error {
-	req, err := http.NewRequest("POST", url, nil)
-	t.lock.Lock()
-	t.requests++
-	t.lock.Unlock()
-	if err != nil {
-		return http2.NewError(err)
-	}
-	if requestCallback != nil {
-		requestCallback(req)
-	}
-	if req.Header.Get("Content-Encoding") == "gzip" {
-		body, _ = gzip.NewReader(body)
-		t.wasGzip = true
-	}
-	if t.t != nil {
-		assert.Equal(t.t, fmt.Sprintf("%swrite?bucket=my-bucket&org=my-org&precision=ns", t.serverURL), url)
-	}
-
-	if t.ReplyError() != nil {
-		return t.ReplyError()
-	}
-	if t.requestHandler != nil {
-		err = t.requestHandler(url, body)
-	} else {
-		err = t.DecodeLines(body)
-	}
-
-	if err != nil {
-		return http2.NewError(err)
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // DecodeLines parses request body for lines
-func (t *HTTPService) DecodeLines(body io.Reader) error {
-	bytes, err := io.ReadAll(body)
-	if err != nil {
-		return err
-	}
-	lines := strings.Split(string(bytes), "\n")
-	if lines[len(lines)-1] == "" {
-		lines = lines[:len(lines)-1]
-	}
-	t.lock.Lock()
-	t.lines = append(t.lines, lines...)
-	t.lock.Unlock()
-	return nil
-}
+func (t *HTTPService) DecodeLines(body io.Reader) error { _ = "STUB: not implemented"; return nil }
 
 // Lines returns decoded lines from request
-func (t *HTTPService) Lines() []string {
-	t.lock.Lock()
-	defer t.lock.Unlock()
-	return t.lines
-}
+func (t *HTTPService) Lines() []string { _ = "STUB: not implemented"; return nil }
 
 // NewTestService creates new test HTTP service
 func NewTestService(t *testing.T, serverURL string) *HTTPService {
-	return &HTTPService{
-		t:         t,
-		serverURL: serverURL + "/api/v2/",
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

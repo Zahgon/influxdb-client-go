@@ -6,9 +6,7 @@ package api
 
 import (
 	"context"
-	"strings"
 	"sync"
-	"sync/atomic"
 
 	http2 "github.com/influxdata/influxdb-client-go/v2/api/http"
 	"github.com/influxdata/influxdb-client-go/v2/api/write"
@@ -26,7 +24,6 @@ import (
 //
 // Synchronous writing is intended to use for writing less frequent data, such as a weather sensing, or if there is a need to have explicit control of failed batches.
 
-//
 // WriteAPIBlocking can be used concurrently.
 // When using multiple goroutines for writing, use a single WriteAPIBlocking instance in all goroutines.
 type WriteAPIBlocking interface {
@@ -60,76 +57,35 @@ type writeAPIBlocking struct {
 
 // NewWriteAPIBlocking creates new instance of blocking write client for writing data to bucket belonging to org
 func NewWriteAPIBlocking(org string, bucket string, service http2.Service, writeOptions *write.Options) WriteAPIBlocking {
-	return &writeAPIBlocking{service: iwrite.NewService(org, bucket, service, writeOptions), writeOptions: writeOptions}
+	_ = "STUB: not implemented"
+	return *new(WriteAPIBlocking)
 }
 
 // NewWriteAPIBlockingWithBatching creates new instance of blocking write client for writing data to bucket belonging to org with batching enabled
 func NewWriteAPIBlockingWithBatching(org string, bucket string, service http2.Service, writeOptions *write.Options) WriteAPIBlocking {
-	api := &writeAPIBlocking{service: iwrite.NewService(org, bucket, service, writeOptions), writeOptions: writeOptions}
-	api.EnableBatching()
-	return api
+	_ = "STUB: not implemented"
+	return *new(WriteAPIBlocking)
 }
 
-func (w *writeAPIBlocking) EnableBatching() {
-	if atomic.LoadInt32(&w.batching) == 0 {
-		w.mu.Lock()
-		w.batching = 1
-		w.batch = make([]string, 0, w.writeOptions.BatchSize())
-		w.mu.Unlock()
-	}
-}
+func (w *writeAPIBlocking) EnableBatching() { _ = "STUB: not implemented"; return }
 
 func (w *writeAPIBlocking) write(ctx context.Context, line string) error {
-	if atomic.LoadInt32(&w.batching) > 0 {
-		w.mu.Lock()
-		defer w.mu.Unlock()
-		w.batch = append(w.batch, line)
-		if len(w.batch) == int(w.writeOptions.BatchSize()) {
-			return w.flush(ctx)
-		}
-		return nil
-	}
-	err := w.service.WriteBatch(ctx, iwrite.NewBatch(line, w.writeOptions.MaxRetryTime()))
-	if err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (w *writeAPIBlocking) WriteRecord(ctx context.Context, line ...string) error {
-	if len(line) == 0 {
-		return nil
-	}
-	return w.write(ctx, strings.Join(line, "\n"))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (w *writeAPIBlocking) WritePoint(ctx context.Context, point ...*write.Point) error {
-	line, err := w.service.EncodePoints(point...)
-	if err != nil {
-		return err
-	}
-	return w.write(ctx, line)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // flush is unsychronized helper for creating and sending batch
 // Must be called from synchronized block
-func (w *writeAPIBlocking) flush(ctx context.Context) error {
-	if len(w.batch) > 0 {
-		body := strings.Join(w.batch, "\n")
-		w.batch = w.batch[:0]
-		b := iwrite.NewBatch(body, w.writeOptions.MaxRetryTime())
-		if err:= w.service.WriteBatch(ctx, b); err != nil {
-			return err
-		}
-	}
-	return nil
-}
+func (w *writeAPIBlocking) flush(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
 
-func (w *writeAPIBlocking) Flush(ctx context.Context) error {
-	if atomic.LoadInt32(&w.batching) > 0 {
-		w.mu.Lock()
-		defer w.mu.Unlock()
-		return w.flush(ctx)
-	}
-	return nil
-}
+func (w *writeAPIBlocking) Flush(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
